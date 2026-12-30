@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sunrift • Voxel Survival</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2317263a' d='M0 0h24v24H0z'/%3E%3Cpath fill='%23ffbf46' d='M8 5h8v3h3v8h-3v3H8v-3H5V8h3z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="src/style.css"><link rel="stylesheet" href="src/inventory.css">
+</head>
+<body>
+  <canvas id="game" tabindex="0" aria-label="First-person voxel landscape"></canvas>
+  <div id="water" hidden></div><div id="ouch"></div>
+  <div id="hud" hidden>
+    <div class="telemetry"><div class="readout" id="day"></div><div class="readout" id="coords"></div><div class="readout" id="fps"></div></div>
+    <div id="tips" class="readout"><kbd>E</kbd> Inventory &nbsp; <kbd>H</kbd> Controls</div>
+    <div id="target" class="readout" hidden></div>
+    <div id="crosshair"></div><div id="mine" hidden><div></div></div>
+    <div class="belt">
+      <div id="air" hidden></div><div id="selected"></div>
+      <div class="meters"><div id="health"></div><div id="hunger"></div></div>
+      <div id="slots"></div>
+    </div>
+  </div>
+  <main id="home" hidden>
+    <div id="brand"><div id="wordmark" role="img" aria-label="Sunrift"></div>
+      <div class="tag"><i></i>Voxel Survival<i></i></div>
+    </div>
+    <div class="actions">
+      <button class="btn gold play" id="play" disabled><span data-icon="play"></span><span id="playtext">Loading</span></button>
+      <button class="btn" id="settings"><span data-icon="gear"></span>Settings</button>
+    </div>
+    <footer>
+      <button id="chooseWorld" class="tile" title="Choose or create a world"><img id="worldPic" alt=""><span><small>World</small><b id="worldName">Amberfall</b></span><span data-icon="chev"></span></button>
+      <div><button id="sound" class="tile" title="Toggle sound" aria-label="Toggle sound"></button><button id="fullscreen" class="tile" title="Toggle full screen" aria-label="Toggle full screen"><span data-icon="expand"></span></button></div>
+    </footer>
+  </main>
+  <div class="modal" id="pause" hidden><section class="panel slim">
+    <h1>Paused</h1><p class="sub" id="pauseWorld"></p>
+    <button class="btn gold" id="resume"><span data-icon="play"></span>Resume</button>
+    <button class="btn" id="pauseSettings">Settings</button>
+    <button class="btn" id="howto">Controls</button>
+    <button class="btn dark" id="exit">Save &amp; quit</button>
+  </section></div>
+  <div class="modal" id="death" hidden><section class="panel slim">
+    <h1>Fallen</h1><p id="cause"></p><p>Your pack is safe.</p><button class="btn gold" id="respawn">Respawn</button>
+  </section></div>
+  <div class="modal" id="options" hidden><section class="panel">
+    <h1>Settings</h1>
+    <div class="rows">
+      <label>Render distance <output id="radiusVal"></output><input id="radius" type="range" min="3" max="9"></label>
+      <label>Field of view <output id="fovVal"></output><input id="fov" type="range" min="55" max="100"></label>
+      <label>Mouse sensitivity <output id="sensitivityVal"></output><input id="sensitivity" type="range" min="20" max="250" step="5"></label>
+      <label>Volume <output id="volumeVal"></output><input id="volume" type="range" min="0" max="100" step="5"></label>
+    </div>
+    <div class="switches"><button id="audioSwitch">Sound</button><button id="musicSwitch">Music</button><button id="fpsSwitch">FPS</button><button id="posSwitch">Coordinates</button></div>
+    <button class="btn" id="optionsHelp">Controls</button><button class="btn gold" id="done">Done</button>
+  </section></div>
+  <div class="modal" id="controls" hidden><section class="panel guide">
+    <h1>Controls</h1>
+    <dl>
+      <dt>Move &amp; look</dt><dd>W A S D &nbsp; / &nbsp; Mouse</dd>
+      <dt>Jump / swim up</dt><dd>Space</dd><dt>Sprint</dt><dd>R or Ctrl + forward</dd>
+      <dt>Crouch / dive</dt><dd>Shift</dd><dt>Mine / attack</dt><dd>Hold left click</dd>
+      <dt>Place / eat / use table</dt><dd>Right click</dd><dt>Choose slot</dt><dd>1–9 or scroll</dd>
+      <dt>Inventory &amp; recipes</dt><dd>E</dd><dt>Pause / controls</dt><dd>Esc &nbsp; / &nbsp; H</dd>
+    </dl>
+    <p>Right-click a placed crafting table to make tools. Use an axe for wood, a shovel for soil and a pickaxe for rock. Every block broken or hit landed costs one use. Tools break at zero.</p>
+    <button class="btn gold" id="backHelp">Back</button>
+  </section></div>
+  <div class="modal" id="worlds" hidden><section class="panel">
+    <h1>Worlds</h1><div id="worldList"></div>
+    <form id="newWorld"><label for="seed">New world seed</label><div><input type="text" id="seed" maxlength="28" autocomplete="off" placeholder="Enter a name or seed" required><button class="minibtn" id="create">Create</button></div></form>
+    <button class="btn" id="backWorlds">Back</button>
+  </section></div>
+  <div id="inventory" hidden></div>
+  <div id="toast" role="status" hidden></div>
+  <div id="boot"><span>Sunrift</span><p id="loading">Growing the landscape…</p></div>
+  <script src="vendor/three.min.js"></script><script src="src/engine.js"></script>
+  <script src="src/textures.js"></script><script src="src/world.js"></script><script src="src/sky.js"></script>
+  <script src="src/wildlife.js"></script><script src="src/audio.js"></script><script src="src/inventory.js"></script>
+  <script src="src/art.js"></script><script src="src/view.js"></script><script src="src/main.js"></script>
+</body></html>
